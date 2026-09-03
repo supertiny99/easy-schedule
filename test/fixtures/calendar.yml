@@ -1,0 +1,13 @@
+year: 2026
+dates:
+  "2026-08-15":
+    day_type: holiday
+    tags:
+      - ordinary_holiday
+  "2026-08-17":
+    day_type: workday
+    tags: []
+  "2026-10-01":
+    day_type: holiday
+    tags:
+      - national_day

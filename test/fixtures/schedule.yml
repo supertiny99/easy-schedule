@@ -1,0 +1,160 @@
+staff:
+  staff-001:
+    name: staff-001
+  staff-002:
+    name: staff-002
+  staff-003:
+    name: staff-003
+  staff-004:
+    name: staff-004
+  staff-005:
+    name: staff-005
+  staff-006:
+    name: staff-006
+  staff-007:
+    name: staff-007
+  staff-008:
+    name: staff-008
+  staff-010:
+    name: staff-010
+  staff-011:
+    name: staff-011
+  staff-012:
+    name: staff-012
+  staff-013:
+    name: staff-013
+  staff-015:
+    name: staff-015
+  staff-016:
+    name: staff-016
+
+groups:
+  group-a:
+    members:
+      - staff-008
+      - staff-010
+      - staff-011
+      - staff-012
+      - staff-013
+      - staff-001
+      - staff-002
+      - staff-003
+      - staff-004
+      - staff-005
+      - staff-006
+      - staff-007
+  group-b:
+    members:
+      - staff-001
+      - staff-002
+      - staff-003
+      - staff-004
+      - staff-005
+      - staff-006
+      - staff-007
+      - staff-008
+      - staff-010
+      - staff-011
+      - staff-012
+      - staff-013
+      - staff-015
+  group-c:
+    members:
+      - staff-011
+      - staff-013
+      - staff-004
+      - staff-006
+  group-d:
+    members:
+      - staff-007
+      - staff-010
+      - staff-012
+      - staff-002
+      - staff-003
+      - staff-005
+  group-e:
+    members:
+      - staff-008
+      - staff-001
+  group-f:
+    members:
+      - staff-016
+
+templates:
+  lobby_duty:
+    name: 大厅值班
+    slots:
+      - name: 大厅值班
+        rules:
+          - id: lobby-c
+            when:
+              day_types:
+                - workday
+            group: group-c
+            count: 1
+            strategy: group_rotation
+          - id: lobby-d
+            when:
+              day_types:
+                - workday
+            group: group-d
+            count: 1
+            strategy: group_rotation
+          - id: lobby-e
+            when:
+              day_types:
+                - workday
+            group: group-e
+            count: 1
+            strategy: rotation
+
+  holiday_duty:
+    name: 假期值班
+    slots:
+      - name: 假期值班
+        rules:
+          - id: holiday-saturday
+            when:
+              rest_day: true
+              weekday: saturday
+            group: group-f
+            count: 1
+            strategy: rotation
+          - id: holiday-sunday
+            when:
+              rest_day: true
+              weekday: sunday
+            group: group-a
+            count: 1
+            strategy: rotation
+          - id: holiday-normal
+            when:
+              holiday: true
+              exclude_tags:
+                - spring_festival
+                - national_day
+            group: group-a
+            count: 1
+            strategy: rotation
+          - id: holiday-major
+            when:
+              holiday: true
+              include_tags:
+                - spring_festival
+                - national_day
+            group: group-b
+            count: 1
+            strategy: rotation
+
+  morning_evening:
+    name: 早晚班
+    slots:
+      - name: 早晚班
+        rules:
+          - id: morning-evening-workday
+            when:
+              day_types:
+                - workday
+            group: group-a
+            count: 1
+            strategy: rotation

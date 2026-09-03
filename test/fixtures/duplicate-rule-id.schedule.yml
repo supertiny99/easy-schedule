@@ -1,0 +1,28 @@
+staff:
+  staff-001:
+    name: staff-001
+  staff-002:
+    name: staff-002
+
+groups:
+  group-a:
+    members:
+      - staff-001
+      - staff-002
+
+templates:
+  duplicate:
+    name: Duplicate
+    slots:
+      - name: One
+        rules:
+          - id: duplicated-rule
+            group: group-a
+            count: 1
+            strategy: rotation
+      - name: Two
+        rules:
+          - id: duplicated-rule
+            group: group-a
+            count: 1
+            strategy: rotation

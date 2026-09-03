@@ -1,0 +1,62 @@
+appId: com.easyschedule.desktop
+productName: Easy Schedule
+executableName: easy-schedule
+directories:
+  output: release
+files:
+  - dist/**/*
+  - ui/dist/**/*
+  - package.json
+  - README.md
+mac:
+  category: public.app-category.productivity
+  target: dmg
+  icon: build/icon.png
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Easy Schedule
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+        - arm64
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+  category: Office
+  maintainer: Easy Schedule Team <support@easyschedule.local>
+  synopsis: 本地配置文件驱动的排班桌面客户端
+  description: 专为信创及多端办公环境优化的智能排班管理工具
+  icon: build/icon.png
+  syncDesktopName: true
+  desktop:
+    entry:
+      StartupWMClass: easy-schedule
+      Terminal: "false"
+      Encoding: UTF-8
+      Keywords: office;schedule;排班;信创;
+deb:
+  packageCategory: utils
+  priority: optional
+  depends:
+    - libnotify4
+    - libxtst6
+    - libnss3
+    - libasound2
+    - libgbm1
+    - libxss1
+  afterInstall: build/deb-postinst.sh
+  afterRemove: build/deb-postrm.sh

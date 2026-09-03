@@ -1,0 +1,6 @@
+year: 2026
+dates:
+  "2027-01-01":
+    day_type: holiday
+    tags:
+      - new_year

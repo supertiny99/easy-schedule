@@ -1,0 +1,14 @@
+node_modules/
+dist/
+ui/dist/
+release/
+.easy-schedule/
+.npm-cache/
+.worktrees/
+demo/schedule-*.csv
+demo/schedule-*.md
+.DS_Store
+workspace/
+.env
+.env.*
+!.env.example
