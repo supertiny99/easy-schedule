@@ -1,16 +1,16 @@
 {
-  "name": "easy-schedule-cli",
-  "version": "0.1.5",
+  "name": "@supertiny99/easy-schedule",
+  "version": "0.2.0",
   "description": "Cross-month on-call rotation schedule CLI and desktop assistant",
   "author": "supertiny99",
-  "homepage": "https://supertiny99.github.io/easy-schedule-cli/",
+  "homepage": "https://supertiny99.github.io/easy-schedule/",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/supertiny99/easy-schedule-cli.git"
+    "url": "git+https://github.com/supertiny99/easy-schedule.git"
   },
   "bugs": {
-    "url": "https://github.com/supertiny99/easy-schedule-cli/issues"
+    "url": "https://github.com/supertiny99/easy-schedule/issues"
   },
   "desktopName": "easy-schedule",
   "type": "module",

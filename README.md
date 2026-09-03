@@ -1,6 +1,6 @@
 # Easy Schedule
 
-本地配置文件驱动的排班 / 值班表工具。用 YAML 描述人员、分组和规则，自动处理中国法定节假日与调休，生成跨月轮转排班，并可一键导出 CSV / Markdown / ICS / Excel 打印版。
+本地配置文件驱动的排班 / 值班表工具，**以开箱即用的桌面应用为主要形态**：大多数用户下载安装后，跟着界面引导即可完成排班；进阶用户也可以用 YAML 配置和命令行驱动同一套引擎。自动处理中国法定节假日与调休，生成跨月轮转排班，一键导出 CSV / Markdown / ICS / Excel 打印版。
 
 > A config-driven on-call & duty roster scheduler with Chinese holiday support, an AI assistant, and a cross-platform desktop app.
 
@@ -8,7 +8,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-blue)](https://nodejs.org/)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)](#桌面应用)
 
-**[产品介绍页](https://supertiny99.github.io/easy-schedule-cli/)** · [下载桌面版](https://github.com/supertiny99/easy-schedule-cli/releases/latest) · [问题反馈](https://github.com/supertiny99/easy-schedule-cli/issues)
+**[产品介绍页](https://supertiny99.github.io/easy-schedule/)** · [下载桌面版](https://github.com/supertiny99/easy-schedule/releases/latest) · [问题反馈](https://github.com/supertiny99/easy-schedule/issues)
 
 项目提供三种使用方式，共享同一套排班引擎和业务服务：
 
@@ -32,7 +32,7 @@
 
 桌面应用用 Vue 3 渲染界面，Electron 承载本地文件访问。渲染进程没有 Node 权限，所有读写都通过 IPC 调用主进程的服务层（`src/services/`），路径限制在项目目录内。配置文件（YAML）仍是唯一数据源，界面会自动响应外部修改。
 
-从 [Releases](https://github.com/supertiny99/easy-schedule-cli/releases/latest) 下载安装包（macOS dmg / Windows nsis / Linux deb & AppImage），或从源码构建：
+从 [Releases](https://github.com/supertiny99/easy-schedule/releases/latest) 下载安装包（macOS dmg / Windows nsis / Linux deb & AppImage），或从源码构建：
 
 ```bash
 npm install
