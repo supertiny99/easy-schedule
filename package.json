@@ -2,7 +2,7 @@
   "name": "easy-schedule-cli",
   "version": "0.1.5",
   "description": "Cross-month on-call rotation schedule CLI and desktop assistant",
-  "author": "Easy Schedule Team",
+  "author": "supertiny99",
   "homepage": "https://supertiny99.github.io/easy-schedule-cli/",
   "license": "MIT",
   "repository": {
