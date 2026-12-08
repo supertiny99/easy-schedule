@@ -46,6 +46,7 @@ export interface FeatureFlags {
 
 export interface ScheduleApiBridge {
   getDefaultWorkspaceDir(): Promise<string>;
+  getAppVersion(): Promise<string>;
   selectDirectory(): Promise<string | null>;
   selectImportFile(): Promise<{ filePath: string; fileName: string; content: string } | null>;
   selectHolidayFile(): Promise<{ filePath: string; fileName: string; content: string } | null>;

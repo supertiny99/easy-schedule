@@ -19,6 +19,7 @@ async function invoke<T>(channel: string, arg?: unknown): Promise<T> {
 
 const api = {
   getDefaultWorkspaceDir: () => invoke<string>('app:defaultWorkspaceDir'),
+  getAppVersion: () => invoke<string>('app:version'),
   selectDirectory: () => invoke<string | null>('app:selectDirectory'),
   selectImportFile: () => invoke<{ filePath: string; fileName: string; content: string } | null>('app:selectImportFile'),
   selectHolidayFile: () => invoke<{ filePath: string; fileName: string; content: string } | null>('app:selectHolidayFile'),

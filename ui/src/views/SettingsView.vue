@@ -36,6 +36,7 @@ const { workspacePath } = storeToRefs(store);
 const { feishuEnabled, agentEnabled } = storeToRefs(featuresStore);
 
 const savingAgent = ref(false);
+const appVersion = ref('');
 
 const useLlm = ref(false);
 const mode = ref<'readonly' | 'edit'>('readonly');
@@ -80,6 +81,11 @@ onMounted(async () => {
   await featuresStore.loadFeatures();
   await loadAgentSettings();
   await loadFeishuSettings();
+  try {
+    appVersion.value = await getApi().getAppVersion();
+  } catch {
+    // 纯 Web 开发环境下没有桌面桥接，不显示版本号
+  }
 });
 
 async function saveAgentConfig() {
@@ -827,6 +833,7 @@ async function backupMetadataToFeishu() {
 
     <div class="card">
       <h2 class="card-title">项目信息</h2>
+      <p class="hint" v-if="appVersion">Easy Schedule 版本：v{{ appVersion }}</p>
       <p class="hint">项目目录：{{ workspacePath }}</p>
       <p class="hint">
         所有配置保存在项目目录下的 schedule.yml、calendar.yml 和 .easy-schedule/state.json

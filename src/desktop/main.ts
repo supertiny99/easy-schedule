@@ -239,6 +239,8 @@ function registerIpcHandlers(): void {
     return dir;
   });
 
+  handle('app:version', () => app.getVersion());
+
   handle('app:selectDirectory', async () => {
     const options = {
       title: '选择排班项目文件夹',
@@ -661,6 +663,11 @@ function registerIpcHandlers(): void {
 }
 
 void app.whenReady().then(() => {
+  app.setAboutPanelOptions({
+    applicationName: 'Easy Schedule',
+    applicationVersion: app.getVersion(),
+    copyright: '以 MIT 协议开源',
+  });
   registerUiProtocol();
   registerIpcHandlers();
   createWindow();
