@@ -272,8 +272,11 @@ export async function fetchChineseHolidayCalendarWithMeta(
     return buildResult(builtinFallback, 'builtin', '内置离线数据库（离线兜底）');
   }
 
-  const currentMaxOfficialYear = 2026;
-  if (year > currentMaxOfficialYear) {
+  // 国务院办公厅通常于前一年的 11~12 月发布次年安排，因此只对「当前年份 + 1」之后的年份
+  // 给出「尚未发布」的友好提示；窗口内的年份即使拉取失败也可能只是数据源暂未收录，
+  // 此时保留各数据源的原始错误便于排查。
+  const maxPlausiblyPublishedYear = new Date().getFullYear() + 1;
+  if (year > maxPlausiblyPublishedYear) {
     throw new UserError(
       `国务院办公厅尚未发布 ${year} 年中国法定节假日及调休安排（通常于前一年的 11~12 月发布）。目前各大公共数据源及内置离线库均暂无该年份官方数据。`,
     );

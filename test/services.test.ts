@@ -1142,14 +1142,16 @@ test('getBuiltinHolidayYears returns all supported offline years', async () => {
   assert.equal(res.years.includes(2027), false);
 });
 
-test('previewHolidayCalendar for unreleased future year 2027 throws friendly error', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'easy-schedule-services-2027-'));
+test('previewHolidayCalendar for unpublished far-future year throws friendly error', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'easy-schedule-services-future-year-'));
   const services = createScheduleServices({ workspace: dir });
+  // 国务院不会提前两年发布安排，任何时刻「当前年份 + 2」都必然尚未发布，测试不会随时间失效
+  const unpublishedYear = new Date().getFullYear() + 2;
 
   await assert.rejects(
-    () => services.previewHolidayCalendar({ year: 2027 }),
+    () => services.previewHolidayCalendar({ year: unpublishedYear }),
     (err: Error) => {
-      assert.match(err.message, /国务院办公厅尚未发布 2027 年中国法定节假日及调休安排/);
+      assert.match(err.message, new RegExp(`国务院办公厅尚未发布 ${unpublishedYear} 年中国法定节假日及调休安排`));
       return true;
     },
   );
